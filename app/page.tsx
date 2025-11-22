@@ -55,7 +55,7 @@ const EXPERIENCE = [
     company: "MICROSOFT",
     role: "SOFTWARE ENGINEER II",
     period: "JAN 2023 - FEB 2025",
-    location: "LONDON, UK",
+    location: "Remote",
     description: "Worked on a platform that supports Mesh (AR) and Azure Communication Services. Collaborated with Microsoft Research.",
     tags: ["C#", "AZURE", "AI", "MIXED REALITY"]
   },
@@ -64,7 +64,7 @@ const EXPERIENCE = [
     company: "MICROSOFT",
     role: "PRODUCT MANAGER 2",
     period: "JULY 2022 - JAN 2023",
-    location: "LONDON, UK",
+    location: "Remote",
     description: "Executed global privacy/security protocols (GDPR, CCPA). Synthesized user telemetry to drive product roadmap.",
     tags: ["PRODUCT MGMT", "SECURITY", "COMPLIANCE"]
   },
