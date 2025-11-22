@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Github, 
@@ -45,7 +47,7 @@ const EXPERIENCE = [
     role: "SOFTWARE ENGINEER II",
     period: "FEB 2025 - PRESENT",
     location: "LONDON, UK",
-    description: "Architecting next-gen developer tools. Shaping the future of distributed software collaboration.",
+    description: "Actions!",
     tags: ["REACT", "RUBY ON RAILS", "GO", "DISTRIBUTED SYSTEMS"]
   },
   {
@@ -54,7 +56,7 @@ const EXPERIENCE = [
     role: "SOFTWARE ENGINEER II",
     period: "JAN 2023 - FEB 2025",
     location: "LONDON, UK",
-    description: "Spearheaded AI patent technology. Developed Mesh (AR) and Azure Communication Services. Bridged research and production.",
+    description: "Worked on a platform that supports Mesh (AR) and Azure Communication Services. Collaborated with Micorsoft Research.",
     tags: ["C#", "AZURE", "AI", "MIXED REALITY"]
   },
   {
@@ -132,7 +134,7 @@ const AWARDS = [
 
 // --- Components ---
 
-const TiktokIcon = ({ className }) => (
+const TiktokIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
   </svg>
@@ -140,33 +142,43 @@ const TiktokIcon = ({ className }) => (
 
 // Futuristic Background Canvas
 const StarField = () => {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
     
-    let particles = [];
+    let particles: Particle[] = [];
     const particleCount = 70;
     const connectionDistance = 150;
     const mouseDistance = 200;
 
-    let mouse = { x: null, y: null };
+    let mouse = { x: null as number | null, y: null as number | null };
 
-    window.addEventListener('mousemove', (e) => {
+    const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.x;
       mouse.y = e.y;
-    });
+    };
 
-    window.addEventListener('resize', () => {
+    const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-    });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('resize', handleResize);
 
     class Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
@@ -183,7 +195,7 @@ const StarField = () => {
         if (this.y < 0 || this.y > height) this.vy *= -1;
 
         // Mouse interaction
-        if (mouse.x != null) {
+        if (mouse.x != null && mouse.y != null) {
           let dx = mouse.x - this.x;
           let dy = mouse.y - this.y;
           let distance = Math.sqrt(dx * dx + dy * dy);
@@ -200,6 +212,7 @@ const StarField = () => {
       }
 
       draw() {
+        if (!ctx) return;
         ctx.fillStyle = '#00f3ff'; // Cyan
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -243,12 +256,17 @@ const StarField = () => {
     };
 
     animate();
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   return <canvas ref={canvasRef} className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-30" />;
 };
 
-const CyberCard = ({ children, className = "", hoverEffect = true }) => (
+const CyberCard = ({ children, className = "", hoverEffect = true }: { children: React.ReactNode, className?: string, hoverEffect?: boolean }) => (
   <div className={`relative group bg-slate-900/60 backdrop-blur-md border border-slate-800 p-6 overflow-hidden ${className} ${hoverEffect ? 'hover:border-cyan-500/50 transition-all duration-300' : ''}`}>
     {/* Corner accents */}
     <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-cyan-500 opacity-50 group-hover:opacity-100 transition-opacity"></div>
@@ -263,7 +281,7 @@ const CyberCard = ({ children, className = "", hoverEffect = true }) => (
   </div>
 );
 
-const GlitchText = ({ text }) => (
+const GlitchText = ({ text }: { text: string }) => (
   <span className="relative inline-block group">
     <span className="relative z-10">{text}</span>
     <span className="absolute top-0 left-0 -z-10 w-full h-full text-cyan-500 opacity-0 group-hover:opacity-70 group-hover:animate-pulse translate-x-[2px]">
@@ -275,18 +293,18 @@ const GlitchText = ({ text }) => (
   </span>
 );
 
-const SectionTitle = ({ children, icon: Icon }) => (
+const SectionTitle = ({ children, icon: Icon }: { children: React.ReactNode, icon: any }) => (
   <div className="flex items-center gap-4 mb-8 border-b border-slate-800 pb-4">
     <div className="bg-cyan-500/10 p-2 rounded border border-cyan-500/30">
       <Icon className="w-6 h-6 text-cyan-400" />
     </div>
     <h2 className="text-2xl md:text-3xl font-bold text-white tracking-widest uppercase font-mono">
-      <GlitchText text={children} />
+      <GlitchText text={children as string} />
     </h2>
   </div>
 );
 
-const NavLink = ({ href, children }) => (
+const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
   <a 
     href={href}
     className="text-xs font-mono text-slate-400 hover:text-cyan-400 uppercase tracking-widest transition-colors relative group"
@@ -336,7 +354,7 @@ export default function Portfolio() {
 
             <a 
               href={`mailto:${PROFILE.email}`}
-              className="hidden sm:flex items-center gap-2 bg-cyan-900/20 hover:bg-cyan-500 hover:text-slate-950 text-cyan-400 border border-cyan-500/50 px-6 py-2 text-xs font-mono font-bold transition-all duration-300 clip-path-slant"
+              className="hidden sm:flex items-center gap-2 bg-cyan-900/20 hover:bg-cyan-500 hover:text-slate-950 text-cyan-400 border border-cyan-500/50 px-6 py-2 text-xs font-mono font-bold transition-all duration-300"
               style={{ clipPath: 'polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%)' }}
             >
               INIT_CONTACT <Terminal className="w-3 h-3" />
