@@ -56,7 +56,7 @@ const EXPERIENCE = [
     role: "SOFTWARE ENGINEER II",
     period: "JAN 2023 - FEB 2025",
     location: "LONDON, UK",
-    description: "Worked on a platform that supports Mesh (AR) and Azure Communication Services. Collaborated with Micorsoft Research.",
+    description: "Worked on a platform that supports Mesh (AR) and Azure Communication Services. Collaborated with Microsoft Research.",
     tags: ["C#", "AZURE", "AI", "MIXED REALITY"]
   },
   {
